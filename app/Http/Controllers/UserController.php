@@ -127,9 +127,15 @@ class UserController extends Controller
         $user = $this->getAuthUser();
 
         $validated = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'email' => 'sometimes|required|string|email|max:255|unique:users,email,' . $user->id,
+            'name'     => 'sometimes|required|string|max:255',
+            'email'    => 'sometimes|required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'sometimes|required|string|min:10|confirmed',
+        ], [
+            'email.unique'       => 'This email is already taken by another user.',
+            'email.email'        => 'Please provide a valid email address.',
+            'name.max'           => 'Name cannot exceed 255 characters.',
+            'password.min'       => 'Password must be at least 10 characters.',
+            'password.confirmed' => 'Password confirmation does not match.',
         ]);
 
         try{
